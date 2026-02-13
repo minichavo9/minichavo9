@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QUINIELA GUERRERO</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
+        h1 { text-align: center; color: #333; }
+        .partido { display: flex; justify-content: space-between; margin: 10px 0; padding: 8px; border-bottom: 1px solid #ddd; }
+        .opciones { display: flex; gap: 10px; }
+        button { padding: 8px 15px; margin: 10px 5px; cursor: pointer; }
+        .info { text-align: center; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>LIGA MX JORNADA 6</h1>
+    
+    <div class="partido">
+        <span>PUEBLA</span>
+        <div class="opciones">
+            <input type="radio" name="puebla" value="L"> L
+            <input type="radio" name="puebla" value="E"> E
+            <input type="radio" name="puebla" value="V"> V
+        </div>
+    </div>
+
+    <div class="partido">
+        <span>PUMAS</span>
+        <div class="opciones">
+            <input type="radio" name="pumas" value="L"> L
+            <input type="radio" name="pumas" value="E"> E
+            <input type="radio" name="pumas" value="V"> V
+        </div>
+    </div>
+
+    <div class="partido">
+        <span>TOLUCA</span>
+        <div class="opciones">
+            <input type="radio" name="toluca" value="L"> L
+            <input type="radio" name="toluca" value="E"> E
+            <input type="radio" name="toluca" value="V"> V
+        </div>
+    </div>
+
+    <div class="partido">
+        <span>TIJUANA</span>
+        <div class="opciones">
+            <input type="radio" name="tijuana" value="L"> L
+            <input type="radio" name="tijuana" value="E"> E
+            <input type="radio" name="tijuana" value="V"> V
+        </div>
+    </div>
+
+    <!-- Puedes agregar más partidos aquí igual que los anteriores -->
+
+    <div class="info">
+        <p>PRECIO: $10.00</p>
+        <p>Cierre: VIERNES 3:00 P. M.</p>
+        <p>Informes: +524531381636</p>
+        <p>facebook: QUINIELAS MÉXICO</p>
+    </div>
+
+    <div style="text-align: center;">
+        <button onclick="limpiar()">Limpiar</button>
+        <button onclick="agregar()">Agregar</button>
+        <button onclick="aleatorio()">Aleatorio</button>
+        <button onclick="enviar()">Enviar</button>
+        <p>TOTAL: $ <span id="total">0.00</span></p>
+    </div>
+
+    <script>
+        function limpiar() {
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => radio.checked = false);
+            document.getElementById('total').textContent = "0.00";
+        }
+
+        function agregar() {
+            // Aquí puedes agregar la lógica para sumar totales
+            document.getElementById('total').textContent = "10.00";
+        }
+
+        function aleatorio() {
+            const partidos = document.querySelectorAll('.partido');
+            partidos.forEach(partido => {
+                const radios = partido.querySelectorAll('input[type="radio"]');
+                const randomIndex = Math.floor(Math.random() * 3);
+                radios[randomIndex].checked = true;
+            });
+        }
+
+        function enviar() {
+            alert("Enviando selecciones...");
+        }
+    </script>
+</body>
+</html>
